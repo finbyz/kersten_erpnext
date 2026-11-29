@@ -1,5 +1,5 @@
 {% if override_page_builder %}
-	{% set hero = namespace(image=doc.website_image) %}
+	{% set hero = namespace(image=(doc.website_image or "") | trim) %}
 	{% if not hero.image and slides %}
 		{% for slide in slides if slide.image %}
 			{% if not hero.image %}
@@ -7,8 +7,9 @@
 			{% endif %}
 		{% endfor %}
 	{% endif %}
+	{% set fallback_image = (gallery_placeholder_image or "") | trim %}
 	<div class="col-md-4 product-hero-image h-100 d-flex mb-4">
-		<div class="product-hero-media w-100">
+		<div class="product-hero-media w-100{% if not hero.image and not fallback_image %} is-placeholder{% endif %}">
 			{% if hero.image %}
 			<button type="button" class="product-hero-open" data-gallery-image="{{ hero.image }}" data-website-item="{{ doc.name }}">
 				<img
@@ -18,6 +19,12 @@
 					src="{{ frappe.utils.quoted(hero.image) | abs_url }}"
 				>
 			</button>
+			{% elif fallback_image %}
+			<img
+				class="website-image h-100 w-100"
+				alt="{{ doc.website_image_alt or doc.item_name }}"
+				src="{{ frappe.utils.quoted(fallback_image) | abs_url }}"
+			>
 			{% endif %}
 
 			{% if shopping_cart.cart_settings.enable_wishlist %}
