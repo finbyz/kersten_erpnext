@@ -21,9 +21,12 @@
                     {% set website_item = frappe.get_doc("Website Item", website_item_code) %}
                     {% set formatted_price = website_item.get_card_price() %}
                     {% set short_text = frappe.utils.strip_html(website_item.short_description or "") | trim %}
+                    {% set card_image = (website_item.website_image or "") | trim or (gallery_placeholder_image or "") %}
                     <a class="item-card" href="{{ website_item.get_clean_route() }}">
-                        <div class="item-card-media">
-                            <img alt="{{ website_item.web_item_name }}" src="{{ website_item.website_image or PLACEHOLDER_IMAGE }}" loading="lazy">
+                        <div class="item-card-media{% if not card_image %} is-placeholder{% endif %}">
+                            {% if card_image %}
+                            <img alt="{{ website_item.web_item_name }}" src="{{ card_image }}" loading="lazy">
+                            {% endif %}
                         </div>
                         <div class="item-card-body">
                             {% if website_item.item_group %}

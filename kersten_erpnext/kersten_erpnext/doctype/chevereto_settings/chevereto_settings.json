@@ -8,7 +8,9 @@
   "chevereto_settings_section",
   "column_break_qcml",
   "chevereto_endpoint",
-  "chevereto_api_token"
+  "chevereto_api_token",
+  "gallery_settings_section",
+  "gallery_placeholder_image"
  ],
  "fields": [
   {
@@ -32,14 +34,26 @@
    "fieldname": "chevereto_api_token",
    "fieldtype": "Password",
    "label": "Chevereto API Token"
+  },
+  {
+   "description": "Image file must be Public. Used as the default image for all Website Items missing an image thumbnail.",
+   "fieldname": "gallery_placeholder_image",
+   "fieldtype": "Attach Image",
+   "label": "Placeholder Image",
+   "make_attachment_public": 1
+  },
+  {
+   "fieldname": "gallery_settings_section",
+   "fieldtype": "Section Break",
+   "label": "Gallery Settings"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-06 11:52:34.607395",
- "modified_by": "Administrator",
+ "modified": "2026-11-29 19:48:10.323229",
+ "modified_by": "chrism@kerstenuk.com",
  "module": "Kersten Erpnext",
  "name": "Chevereto Settings",
  "owner": "chrism@kerstenuk.com",
