@@ -136,23 +136,23 @@
 			<!-- Use Page Builder Content instead -->
 
 			<!-- Web Template Injection - Page Builder edition - top -->
-			{% for template in web_templates["before_buttons"] %}
+			{% for template in web_templates["above_buttons"] %}
+				{{ web_block(template.template) }}
+			{% endfor %}
+			{% for template in web_templates["below_buttons"] %}
 				{{ web_block(template.template) }}
 			{% endfor %}
 
 			{{ page_builder_html }}
 
 			<!-- Web Template Injection - Page Builder edition - bottom -->
-			{% for template in web_templates["end_of_page"] %}
-				{{ web_block(template.template) }}
-			{% endfor %}
-			{% for template in web_templates["after_buttons"] %}
-				{{ web_block(template.template) }}
-			{% endfor %}
 			{% for template in web_templates["below_description"] %}
 				{{ web_block(template.template) }}
 			{% endfor %}
 			{% for template in web_templates["below_specification"] %}
+				{{ web_block(template.template) }}
+			{% endfor %}
+			{% for template in web_templates["end_of_page"] %}
 				{{ web_block(template.template) }}
 			{% endfor %}
 
